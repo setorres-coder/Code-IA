@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu primera web en GitHub Pages</title>
+<meta name="description" content="Presentación paso a paso: sube tu primera web en HTML, CSS y JS a GitHub Pages, resuelve los errores comunes con IA y ten los enlaces a mano.">
+<meta name="theme-color" content="#fbfbf9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='white' stroke='%23e2401c' stroke-width='6'/%3E%3C/svg%3E">
+</head>
+<body>
+<!--
+THESIS: Publicar tu primera web es un viaje de una sola línea, de una carpeta a una URL viva; cada diapositiva es una estación. Rechaza la keynote blanca con viñetas y acento azul.
+OWN-WORLD: Señalética de transporte. Papel blanco de señal #fbfbf9, tinta #151515, una sola línea naranja #e2401c de trazo grueso, estaciones como anillos, placas de destino en tinta, Overpass (familia Highway Gothic). Estado por trazo: continuo = recorrido, discontinuo = por recorrer; las incidencias van por un ramal de tinta.
+STORY: El alumnado entiende que publicar son 8 paradas sin terminal, cree que los errores tienen arreglo y copia el prompt exacto para su IA.
+FIRST VIEWPORT: Titular enorme a la izquierda, placa de destino «tu-usuario.github.io/mi-primera-web» a la derecha; el mapa de la línea ocupa todo el pie y es la navegación real. Acción: → o clic en la estación 1.
+FORM: Línea de metro, candidata 5 de 7, seed 4274342d. Raises: estado por trazo (Panel de conexiones), reanudar donde te quedaste (Mesa de montaje), un imperativo por hoja (Cartel WPA).
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<a class="skip" href="#deck">Saltar a la presentación</a>
+
+<header class="bar">
+  <p class="bar__title"><svg class="dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/></svg>Tu primera web <span>· GitHub Pages</span></p>
+  <nav class="bar__nav" aria-label="Accesos rápidos">
+    <button class="plate-btn" type="button" data-goto="enlaces">Enlaces</button>
+    <button class="plate-btn" type="button" data-goto="incidencias">Errores</button>
+    <button class="icon-btn" type="button" id="prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="icon-btn" type="button" id="next" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="icon-btn" type="button" id="fs" aria-label="Pantalla completa (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </nav>
+  <p class="bar__count" aria-live="polite"><span id="cur">01</span><span class="sep">/</span><span id="tot">00</span></p>
+</header>
+
+<main id="deck" class="deck" tabindex="-1">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="slide slide--cover" data-name="Salida" data-line="main" id="inicio" aria-label="Portada">
+    <div class="cover">
+      <h1 class="display">Tu primera web,<br>publicada hoy.</h1>
+      <p class="lede">De una carpeta en tu computadora a una dirección que cualquiera puede abrir. Con GitHub Pages, gratis y sin tocar la terminal.</p>
+      <p class="hint"><kbd>→</kbd> para avanzar · <kbd>←</kbd> para volver · clic en cualquier estación de la línea</p>
+    </div>
+    <div class="destination" aria-label="Destino del viaje">
+      <span class="destination__label">Destino</span>
+      <span class="destination__url">tu-usuario.github.io<wbr><b>/mi-primera-web</b></span>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 1 ============ -->
+  <section class="slide" data-name="Prepara" data-line="main" data-station="1" aria-label="Estación 1: Prepara tus archivos">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">1</div>
+      <h2 class="title">Prepara tus archivos</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Una carpeta con tus tres archivos.</li>
+        <li>La página principal se llama <strong>exactamente</strong> <code>index.html</code>, todo en minúsculas.</li>
+        <li>Nombres sin espacios, sin tildes y sin mayúsculas: <code>mi-foto.jpg</code>, no <code>Mi Foto.JPG</code>.</li>
+        <li>Enlaza el CSS y el JS con rutas relativas, como en el ejemplo.</li>
+      </ul>
+      <div class="stack">
+        <pre class="tree" aria-label="Estructura de carpeta"><span class="tree__dir">mi-primera-web/</span>
+├── <b>index.html</b>
+├── style.css
+├── script.js
+└── img/
+    └── foto.jpg</pre>
+        <pre class="code" aria-label="Fragmento de index.html"><span class="c">&lt;!-- dentro de &lt;head&gt; --&gt;</span>
+&lt;link rel="stylesheet" href="<b>style.css</b>"&gt;
+&lt;script src="<b>script.js</b>" defer&gt;&lt;/script&gt;</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 2 ============ -->
+  <section class="slide" data-name="Cuenta" data-line="main" data-station="2" aria-label="Estación 2: Crea tu cuenta">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">2</div>
+      <h2 class="title">Crea tu cuenta en GitHub</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Entra en <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> y regístrate con tu correo.</li>
+        <li>Elige un nombre de usuario corto y fácil de dictar: <strong>será parte de tu dirección web</strong>.</li>
+        <li>Confirma el código que llega a tu correo.</li>
+      </ul>
+      <div class="stack">
+        <p class="note">Tu usuario se convierte en tu dominio</p>
+        <div class="destination destination--small">
+          <span class="destination__url"><b>ana-dev</b>.github.io</span>
+        </div>
+        <p class="aside">Si eliges <code>Ana_Dev_2007</code>, tu URL será <code>ana_dev_2007.github.io</code>. Piénsalo antes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 3 ============ -->
+  <section class="slide" data-name="Repositorio" data-line="main" data-station="3" aria-label="Estación 3: Crea un repositorio">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">3</div>
+      <h2 class="title">Crea un repositorio</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Un repositorio es la carpeta de tu proyecto, pero en GitHub.</li>
+        <li>Ponle un nombre en minúsculas con guiones: <code>mi-primera-web</code>.</li>
+        <li>Déjalo en <strong>Public</strong>. En el plan gratuito, Pages solo publica repositorios públicos.</li>
+        <li>Atajo directo: <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a></li>
+      </ul>
+      <div class="stack">
+        <p class="note">Ruta de clics</p>
+        <ol class="route">
+          <li class="plate">+</li>
+          <li class="plate">New repository</li>
+          <li class="plate plate--field">Repository name: <b>mi-primera-web</b></li>
+          <li class="plate">Public</li>
+          <li class="plate plate--go">Create repository</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 4 ============ -->
+  <section class="slide" data-name="Sube" data-line="main" data-station="4" aria-label="Estación 4: Sube tus archivos">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">4</div>
+      <h2 class="title">Sube tus archivos</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>En tu repositorio vacío, pulsa <strong>uploading an existing file</strong>.</li>
+        <li>Abre tu carpeta y arrastra <strong>lo que hay dentro</strong>, no la carpeta entera.</li>
+        <li>Espera a que carguen todos y pulsa <strong>Commit changes</strong>.</li>
+        <li>Comprueba: <code>index.html</code> debe verse en la lista principal, no dentro de otra carpeta.</li>
+      </ul>
+      <div class="stack">
+        <p class="note">Ruta de clics</p>
+        <ol class="route">
+          <li class="plate">Add file</li>
+          <li class="plate">Upload files</li>
+          <li class="plate plate--field">Arrastra index.html, style.css, script.js, img/</li>
+          <li class="plate plate--go">Commit changes</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 5 ============ -->
+  <section class="slide" data-name="Pages" data-line="main" data-station="5" aria-label="Estación 5: Activa GitHub Pages">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">5</div>
+      <h2 class="title">Activa GitHub Pages</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Dentro del repositorio, abre la pestaña <strong>Settings</strong>.</li>
+        <li>En el menú de la izquierda, entra en <strong>Pages</strong>.</li>
+        <li>En <em>Source</em> elige <strong>Deploy from a branch</strong>.</li>
+        <li>En <em>Branch</em> elige <strong>main</strong> y la carpeta <strong>/ (root)</strong>. Pulsa <strong>Save</strong>.</li>
+      </ul>
+      <div class="stack">
+        <p class="note">Ruta de clics</p>
+        <ol class="route">
+          <li class="plate">Settings</li>
+          <li class="plate">Pages</li>
+          <li class="plate plate--field">Source: <b>Deploy from a branch</b></li>
+          <li class="plate plate--field">Branch: <b>main</b> · <b>/ (root)</b></li>
+          <li class="plate plate--go">Save</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 6 ============ -->
+  <section class="slide" data-name="Espera" data-line="main" data-station="6" aria-label="Estación 6: Espera la publicación">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">6</div>
+      <h2 class="title">Espera uno o dos minutos</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>GitHub construye tu sitio. Míralo en la pestaña <strong>Actions</strong>.</li>
+        <li>Busca la tarea <code>pages build and deployment</code>.</li>
+        <li>La primera vez puede tardar algo más. No vuelvas a pulsar Save.</li>
+      </ul>
+      <div class="stack">
+        <p class="note">Qué significa cada señal</p>
+        <ul class="signals">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" class="sig sig--run"><circle cx="12" cy="12" r="8"/></svg><span><b>Punto amarillo girando</b>en camino, espera</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" class="sig sig--ok"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg><span><b>Check verde</b>publicado</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" class="sig sig--err"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span><b>Cruz roja</b>algo falló: ve a <button type="button" class="link" data-goto="e7">la incidencia 7</button></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 7 ============ -->
+  <section class="slide" data-name="Visita" data-line="main" data-station="7" aria-label="Estación 7: Visita tu web">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">7</div>
+      <h2 class="title">Abre tu web</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Vuelve a <strong>Settings → Pages</strong>. Arriba verás <em>Your site is live at</em>.</li>
+        <li>Pulsa <strong>Visit site</strong> o escribe la dirección tú mismo.</li>
+        <li>Ábrela en tu móvil: ya está en internet para todos.</li>
+      </ul>
+      <div class="stack">
+        <p class="note">Tu dirección siempre sigue este patrón</p>
+        <div class="destination destination--small">
+          <span class="destination__url">https://<b>usuario</b>.github.io/<b>repositorio</b>/</span>
+        </div>
+        <p class="aside">Si el repositorio se llama exactamente <code>usuario.github.io</code>, la web queda en la raíz: <code>https://usuario.github.io/</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESTACIÓN 8 ============ -->
+  <section class="slide" data-name="Actualiza" data-line="main" data-station="8" aria-label="Estación 8: Actualiza">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">8</div>
+      <h2 class="title">Cámbiala cuando quieras</h2>
+    </div>
+    <div class="cols">
+      <ul class="steps">
+        <li>Edita un archivo en GitHub con el lápiz, o súbelo de nuevo con <strong>el mismo nombre</strong>: se reemplaza.</li>
+        <li>Cada <strong>Commit changes</strong> vuelve a publicar tu web automáticamente.</li>
+        <li>Para ver la versión nueva, recarga sin caché: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd> (en Mac <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>R</kbd>).</li>
+      </ul>
+      <div class="stack">
+        <p class="note">El ciclo completo</p>
+        <ol class="route route--loop">
+          <li class="plate">Editas</li>
+          <li class="plate plate--go">Commit</li>
+          <li class="plate">Actions en verde</li>
+          <li class="plate">Recargas</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INCIDENCIAS ============ -->
+  <section class="slide" data-name="Incidencias" data-line="branch" id="incidencias" aria-label="Incidencias: errores comunes">
+    <div class="station">
+      <div class="roundel roundel--ink" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 7v6"/><circle cx="12" cy="16.6" r=".6"/></svg>
+      </div>
+      <h2 class="title">Incidencias en la línea</h2>
+    </div>
+    <p class="lede lede--tight">Los ocho errores que más aparecen la primera vez. Cada uno trae su causa, su arreglo y un prompt listo para copiar en tu IA.</p>
+    <ol class="index" aria-label="Lista de errores">
+      <li><button type="button" data-goto="e1"><span>1</span>Error 404 al abrir la web</button></li>
+      <li><button type="button" data-goto="e2"><span>2</span>Se ve el texto pero sin estilos</button></li>
+      <li><button type="button" data-goto="e3"><span>3</span>Los botones no hacen nada</button></li>
+      <li><button type="button" data-goto="e4"><span>4</span>Imágenes rotas</button></li>
+      <li><button type="button" data-goto="e5"><span>5</span>La web está dentro de otra carpeta</button></li>
+      <li><button type="button" data-goto="e6"><span>6</span>No veo mis cambios</button></li>
+      <li><button type="button" data-goto="e7"><span>7</span>Cruz roja en Actions</button></li>
+      <li><button type="button" data-goto="e8"><span>8</span>No aparece la opción de Pages</button></li>
+    </ol>
+  </section>
+
+  <!-- E1 -->
+  <section class="slide" data-name="404" data-line="branch" id="e1" aria-label="Incidencia 1: Error 404">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">1</div>
+        <h2 class="title title--issue">“There isn’t a GitHub Pages site here.”</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>No hay un <code>index.html</code> en la raíz, se llama <code>Index.html</code> o <code>index.htm</code>, Pages no está activado o la URL está mal escrita.</dd>
+        <dt>Arreglo</dt>
+        <dd>Renombra el archivo a <code>index.html</code>, revisa <strong>Settings → Pages</strong> y copia la dirección exacta que aparece allí.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>Publiqué mi web en GitHub Pages y al abrirla sale el error 404 “There isn’t a GitHub Pages site here”. Mi URL es [pega tu URL]. Estos son los archivos de mi repositorio: [lista los nombres o pega una captura]. Explícame como principiante qué está mal y cómo arreglarlo paso a paso desde la web de GitHub, sin usar la terminal.</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E2 -->
+  <section class="slide" data-name="Sin estilos" data-line="branch" id="e2" aria-label="Incidencia 2: Sin estilos">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">2</div>
+        <h2 class="title title--issue">Se ve el texto, pero sin estilos</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>La ruta del CSS no coincide. Una barra al inicio, <code>href="/style.css"</code>, busca en <code>usuario.github.io/</code> y no en tu repositorio. O la carpeta o las mayúsculas no coinciden.</dd>
+        <dt>Arreglo</dt>
+        <dd>Usa rutas relativas y exactas: <code>href="style.css"</code> o <code>href="css/style.css"</code>.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>Mi web en GitHub Pages carga el HTML pero no los estilos CSS. En mi computadora sí funciona. Esta es la estructura de carpetas de mi repositorio: [pégala]. Este es mi &lt;head&gt;: [pega el código]. ¿Qué ruta debo escribir para que el CSS cargue en GitHub Pages?</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E3 -->
+  <section class="slide" data-name="JS" data-line="branch" id="e3" aria-label="Incidencia 3: JavaScript no funciona">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">3</div>
+        <h2 class="title title--issue">Los botones no hacen nada</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>El JavaScript no se encuentra (ruta mal escrita) o se ejecuta antes de que exista el HTML que busca.</dd>
+        <dt>Arreglo</dt>
+        <dd>Carga el script con <code>&lt;script src="script.js" defer&gt;</code>. Abre la consola con <kbd>F12</kbd> → <strong>Console</strong> y copia el mensaje en rojo.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>En mi web de GitHub Pages el JavaScript no funciona. La consola del navegador muestra este error: [pega el error en rojo]. Este es mi HTML: [pega el código] y este es mi script.js: [pega el código]. Explícame la causa y dame el código corregido.</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E4 -->
+  <section class="slide" data-name="Imágenes" data-line="branch" id="e4" aria-label="Incidencia 4: Imágenes rotas">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">4</div>
+        <h2 class="title title--issue">Imágenes rotas</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>GitHub distingue mayúsculas: <code>Foto.JPG</code> no es <code>foto.jpg</code>. También fallan los espacios, las tildes y las rutas de tu PC como <code>C:\Users\…</code>.</dd>
+        <dt>Arreglo</dt>
+        <dd>Renombra a minúsculas sin espacios y usa rutas relativas: <code>src="img/foto.jpg"</code>.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>Las imágenes de mi web no se ven en GitHub Pages, pero en mi computadora sí. Estos son los nombres exactos de mis archivos de imagen: [lista]. Estas son las etiquetas &lt;img&gt; de mi HTML: [pega el código]. Dime qué nombres o rutas tengo que cambiar.</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E5 -->
+  <section class="slide" data-name="Carpeta" data-line="branch" id="e5" aria-label="Incidencia 5: Carpeta dentro de carpeta">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">5</div>
+        <h2 class="title title--issue">Tu web quedó dentro de otra carpeta</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>Arrastraste la carpeta en lugar de su contenido. Tu página vive en <code>/mi-primera-web/mi-primera-web/</code> y la raíz da 404.</dd>
+        <dt>Arreglo</dt>
+        <dd>Sube de nuevo <strong>solo los archivos</strong> a la raíz y borra la carpeta sobrante (ábrela, menú <strong>…</strong> → <strong>Delete directory</strong>).</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>Subí mi web a GitHub y mis archivos quedaron dentro de una carpeta, así: [describe lo que ves]. Quiero que index.html esté en la raíz del repositorio para que GitHub Pages lo encuentre. Explícame cómo moverlos o volver a subirlos usando solo la web de GitHub.</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E6 -->
+  <section class="slide" data-name="Cambios" data-line="branch" id="e6" aria-label="Incidencia 6: No veo mis cambios">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">6</div>
+        <h2 class="title title--issue">Subí cambios y no se ven</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>La nueva versión aún se está publicando, o tu navegador muestra la copia guardada en caché.</dd>
+        <dt>Arreglo</dt>
+        <dd>Espera al check verde en <strong>Actions</strong>. Luego recarga con <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd> o prueba en una ventana de incógnito.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>Hice cambios en mi repositorio de GitHub y mi web de GitHub Pages sigue mostrando la versión anterior. Ya pasaron [minutos] minutos y en Actions veo [describe el estado]. ¿Cómo compruebo si se publicó y cómo veo la versión nueva?</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E7 -->
+  <section class="slide" data-name="Actions" data-line="branch" id="e7" aria-label="Incidencia 7: La publicación falla">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">7</div>
+        <h2 class="title title--issue">Cruz roja en Actions</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>GitHub procesa tu sitio con Jekyll. Carpetas que empiezan con <code>_</code> o textos con <code>{{ }}</code> pueden romper la publicación.</dd>
+        <dt>Arreglo</dt>
+        <dd>Abre la tarea fallida y copia el mensaje. Para saltarte Jekyll, crea en la raíz un archivo vacío llamado <code>.nojekyll</code> (<strong>Add file → Create new file</strong>).</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>La publicación de mi web en GitHub Pages falla: en la pestaña Actions aparece una cruz roja en “pages build and deployment”. Este es el mensaje de error del registro: [pégalo]. Mi web es HTML, CSS y JavaScript sin frameworks. ¿Qué significa y cómo lo soluciono desde la web de GitHub?</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- E8 -->
+  <section class="slide" data-name="Sin Pages" data-line="branch" id="e8" aria-label="Incidencia 8: No aparece Pages">
+    <div class="issue">
+      <div class="issue__head">
+        <div class="roundel roundel--ink roundel--sm" aria-hidden="true">8</div>
+        <h2 class="title title--issue">No aparece la opción de Pages o pide pagar</h2>
+      </div>
+      <dl class="facts">
+        <dt>Causa</dt>
+        <dd>El repositorio es privado. En el plan gratuito, Pages solo funciona con repositorios públicos.</dd>
+        <dt>Arreglo</dt>
+        <dd><strong>Settings → General</strong>, al final de la página: <strong>Change repository visibility → Make public</strong>. Luego repite la estación 5.</dd>
+      </dl>
+      <figure class="prompt">
+        <figcaption>Prompt para tu IA <button type="button" class="copy" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button></figcaption>
+        <blockquote>En la configuración de mi repositorio de GitHub no puedo activar GitHub Pages: [describe lo que ves o pega el mensaje]. Tengo una cuenta gratuita. ¿Qué tengo que cambiar y qué implica hacer público mi repositorio?</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ AYUDA IA ============ -->
+  <section class="slide" data-name="Pide ayuda" data-line="main" id="ayuda" aria-label="Cómo pedir ayuda a la IA">
+    <div class="station">
+      <div class="roundel roundel--ai" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14v9H10l-4 3.5V15H5z"/></svg>
+      </div>
+      <h2 class="title">Pídele ayuda a la IA, bien</h2>
+    </div>
+    <div class="cols cols--ai">
+      <ol class="formula">
+        <li><b>Qué intentas hacer</b><span>“Publicar mi web HTML, CSS y JS en GitHub Pages.”</span></li>
+        <li><b>Qué esperabas</b><span>“Que se vieran los estilos.”</span></li>
+        <li><b>Qué pasa, con el error exacto</b><span>Copia el texto en rojo; no lo resumas.</span></li>
+        <li><b>Tu código o tu URL</b><span>Pega el archivo o una captura de la lista de archivos.</span></li>
+        <li><b>Cómo lo quieres</b><span>“Paso a paso, para principiante, sin terminal.”</span></li>
+      </ol>
+      <div class="stack">
+        <p class="note">Dónde encontrar el error</p>
+        <ol class="route">
+          <li class="plate"><kbd>F12</kbd></li>
+          <li class="plate">Console</li>
+          <li class="plate plate--field">mensaje en rojo</li>
+        </ol>
+        <p class="aside">En <strong>Network</strong> verás qué archivo responde 404: esa es la ruta mal escrita.</p>
+        <p class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".5"/></svg>Nunca pegues contraseñas, tokens ni datos personales en un chat de IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENLACES ============ -->
+  <section class="slide" data-name="Enlaces" data-line="main" id="enlaces" aria-label="Enlaces a mano">
+    <div class="station">
+      <div class="roundel" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      </div>
+      <h2 class="title">Enlaces a mano</h2>
+    </div>
+    <div class="links">
+      <section>
+        <h3>GitHub</h3>
+        <ul>
+          <li><a href="https://github.com/signup" target="_blank" rel="noopener">Crear cuenta<span>github.com/signup</span></a></li>
+          <li><a href="https://github.com/new" target="_blank" rel="noopener">Nuevo repositorio<span>github.com/new</span></a></li>
+          <li><a href="https://www.githubstatus.com/" target="_blank" rel="noopener">¿GitHub está caído?<span>githubstatus.com</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Guías oficiales</h3>
+        <ul>
+          <li><a href="https://docs.github.com/es/pages/quickstart" target="_blank" rel="noopener">Inicio rápido de Pages<span>docs.github.com</span></a></li>
+          <li><a href="https://docs.github.com/es/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">Crear un sitio de Pages<span>docs.github.com</span></a></li>
+          <li><a href="https://docs.github.com/es/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites" target="_blank" rel="noopener">Solucionar errores 404<span>docs.github.com</span></a></li>
+          <li><a href="https://developer.mozilla.org/es/docs/Learn_web_development" target="_blank" rel="noopener">Aprender HTML, CSS y JS<span>developer.mozilla.org</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Asistentes de IA</h3>
+        <ul>
+          <li><a href="https://claude.ai" target="_blank" rel="noopener">Claude<span>claude.ai</span></a></li>
+          <li><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT<span>chatgpt.com</span></a></li>
+          <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini<span>gemini.google.com</span></a></li>
+          <li><a href="https://github.com/features/copilot" target="_blank" rel="noopener">GitHub Copilot<span>github.com/features/copilot</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Revisa tu código</h3>
+        <ul>
+          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador de HTML<span>validator.w3.org</span></a></li>
+          <li><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">Validador de CSS<span>jigsaw.w3.org</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ FIN ============ -->
+  <section class="slide slide--cover" data-name="Fin" data-line="main" id="fin" aria-label="Fin de trayecto">
+    <div class="cover">
+      <h2 class="display">Fin de trayecto.</h2>
+      <p class="lede">Tu web ya tiene dirección. Compártela, ábrela en el móvil y sigue cambiándola: cada commit es un nuevo viaje.</p>
+      <p class="hint"><kbd>Home</kbd> vuelve al inicio · <button type="button" class="link" data-goto="enlaces">ver enlaces</button></p>
+    </div>
+    <div class="destination" aria-label="Destino alcanzado">
+      <span class="destination__label">Has llegado</span>
+      <span class="destination__url">tu-usuario.github.io<wbr><b>/mi-primera-web</b></span>
+    </div>
+  </section>
+
+</main>
+
+<nav class="map" aria-label="Mapa de la línea: todas las diapositivas">
+  <svg id="line" role="presentation" preserveAspectRatio="none"></svg>
+  <ol id="stops" class="stops"></ol>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
